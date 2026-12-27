@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowStack · The calm app for freelancers</title>
+  <meta name="description" content="FlowStack brings clients, time tracking, invoices and contracts into one simple app for freelancers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f4ede2;
+      --surface: #faf6ee;
+      --ink: #2a251f;
+      --muted: #6f655a;
+      --line: #e2d7c5;
+      --accent: #8a6a4b;
+      --accent-dark: #6e5238;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Inter", system-ui, sans-serif; line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0 0 .6rem; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+    h3 { font-size: 1.2rem; }
+    h1 em { color: var(--accent); }
+    p { margin: 0 0 1rem; }
+    a { color: var(--accent-dark); }
+    .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+    .muted { color: var(--muted); }
+    .small { font-size: .9rem; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 600; color: var(--accent); }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+    section { padding: 4rem 0; }
+
+    /* Navigation */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(244,237,226,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.4rem; color: var(--ink); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    nav { display: flex; align-items: center; gap: 1.5rem; }
+    nav a:not(.btn) { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    nav a:not(.btn):hover { color: var(--ink); }
+    #menu-toggle, .menu-btn { display: none; }
+
+    /* Buttons */
+    .btn { display: inline-block; background: var(--ink); color: var(--bg); padding: .8rem 1.5rem; border-radius: 999px; border: 1px solid var(--ink); font: 500 .95rem "Inter", sans-serif; text-decoration: none; cursor: pointer; transition: .15s; }
+    .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--ink); }
+    .btn-ghost:hover { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+    .btn-small { padding: .5rem 1.1rem; font-size: .88rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0 1rem; }
+
+    /* Layout */
+    .hero { padding: 6rem 0 3rem; }
+    .hero h1 { max-width: 16ch; }
+    .section-head { margin-bottom: 1.8rem; }
+    .grid { display: grid; gap: 1.2rem; }
+    .grid.two { grid-template-columns: repeat(2, 1fr); gap: 2rem; align-items: start; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Pricing */
+    .plan { position: relative; display: flex; flex-direction: column; }
+    .plan.featured { border-color: var(--accent); box-shadow: 0 10px 30px rgba(138,106,75,.15); }
+    .plan ul { list-style: none; padding: 0; margin: 1rem 0 1.6rem; flex: 1; }
+    .plan li { padding: .35rem 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+    .plan li::before { content: "✓ "; color: var(--accent); font-weight: 600; }
+    .price { font-family: "Fraunces", Georgia, serif; font-size: 2.4rem; margin: 0; }
+    .badge { position: absolute; top: -12px; right: 1.2rem; background: var(--accent); color: #fff; font-size: .72rem; padding: .25rem .7rem; border-radius: 999px; }
+
+    /* Download */
+    .dl { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .dl p { margin: 0; }
+    .steps { padding-left: 1.2rem; }
+    .steps li { margin-bottom: .5rem; }
+
+    /* Form */
+    form { display: grid; gap: 1.1rem; }
+    label { display: grid; gap: .4rem; font-size: .9rem; font-weight: 500; }
+    input, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .75rem .9rem; }
+    input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    /* CTA band + footer */
+    .band { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 2.2rem; }
+    .band p { margin: 0; }
+    footer { border-top: 1px solid var(--line); padding: 2.5rem 0 1.5rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 1.4rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    .copyright { margin-top: 1.5rem; color: var(--muted); font-size: .85rem; }
+
+    /* Mobile */
+    @media (max-width: 760px) {
+      .grid.two, .grid.three { grid-template-columns: 1fr; }
+      .hero { padding: 3.5rem 0 2rem; }
+      section { padding: 2.8rem 0; }
+      .menu-btn { display: block; cursor: pointer; font-size: 1.5rem; }
+      nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1rem; background: var(--bg); padding: 1.2rem 1.25rem 1.5rem; border-bottom: 1px solid var(--line); }
+      #menu-toggle:checked ~ nav { display: flex; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#home">Flow<span>Stack</span></a>
+      <input type="checkbox" id="menu-toggle">
+      <label for="menu-toggle" class="menu-btn" aria-label="Menu">☰</label>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#download" class="btn btn-small">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section id="home" class="hero wrap">
+      <p class="eyebrow">For freelancers</p>
+      <h1>Run your freelance business <em>calmly</em>.</h1>
+      <p class="lead">FlowStack brings your clients, time tracking, invoices and contracts into one quiet, beautifully simple app, so you can spend more hours on the work you love.</p>
+      <div class="actions">
+        <a class="btn" href="#download">Download FlowStack</a>
+        <a class="btn btn-ghost" href="#services">See what's inside</a>
+      </div>
+      <p class="muted small">Free to start · No credit card required</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="wrap">
+      <p class="eyebrow">About us</p>
+      <h2>Built by people who've freelanced too.</h2>
+      <p class="lead">Running a solo business shouldn't need five different apps and a spreadsheet.</p>
+      <div class="grid two" style="margin-top:1.5rem">
+        <div>
+          <h3>Our story</h3>
+          <p class="muted">We were designers, developers and writers juggling invoices in one tool, hours in another and contracts in a folder somewhere. So we built the single, calm workspace we wished we had.</p>
+        </div>
+        <div>
+          <h3>Our mission</h3>
+          <p class="muted">To give independent professionals the tools of a well-run studio, without the complexity or the cost.</p>
+        </div>
+      </div>
+      <div class="grid three" style="margin-top:1.5rem">
+        <article class="card"><h3>Simple first</h3><p class="muted">Every feature has to earn its place. If it adds noise, it doesn't ship.</p></article>
+        <article class="card"><h3>Fair pricing</h3><p class="muted">A generous free plan and honest paid tiers. No hidden fees.</p></article>
+        <article class="card"><h3>Your data is yours</h3><p class="muted">Encrypted, exportable and never sold.</p></article>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2>Everything a freelancer needs, in one place.</h2>
+      <p class="lead">From the first client call to the final payment, FlowStack keeps your work flowing.</p>
+
+      <div class="grid three" style="margin-top:1.5rem">
+        <article class="card"><h3>Projects &amp; clients</h3><p class="muted">Keep every client, brief and deadline in one calm workspace.</p></article>
+        <article class="card"><h3>Time tracking</h3><p class="muted">Start a timer in one tap and see where your hours really go.</p></article>
+        <article class="card"><h3>Invoicing</h3><p class="muted">Turn tracked time into a polished invoice and get paid faster.</p></article>
+        <article class="card"><h3>Contracts &amp; files</h3><p class="muted">Share proposals, collect signatures and store deliverables securely.</p></article>
+        <article class="card"><h3>Income insights</h3><p class="muted">Simple monthly reports on earnings, expenses and upcoming payments.</p></article>
+        <article class="card"><h3>Reminders</h3><p class="muted">Gentle nudges for deadlines and overdue invoices so nothing slips.</p></article>
+      </div>
+
+      <div class="section-head" style="margin-top:3.5rem">
+        <h2>Simple pricing</h2>
+        <p class="muted">Start free. Upgrade when you're ready.</p>
+      </div>
+      <div class="grid three">
+        <article class="card plan">
+          <h3>Starter</h3>
+          <p class="price">Free</p>
+          <p class="muted small">For trying things out</p>
+          <ul><li>3 active clients</li><li>Time tracking</li><li>5 invoices / month</li></ul>
+          <a class="btn btn-ghost" href="#download">Get started</a>
+        </article>
+        <article class="card plan featured">
+          <span class="badge">Most popular</span>
+          <h3>Pro</h3>
+          <p class="price">$9</p>
+          <p class="muted small">per month, for solo freelancers</p>
+          <ul><li>Unlimited clients</li><li>Unlimited invoices</li><li>Contracts &amp; e-sign</li><li>Income insights</li></ul>
+          <a class="btn" href="#download">Get started</a>
+        </article>
+        <article class="card plan">
+          <h3>Studio</h3>
+          <p class="price">$24</p>
+          <p class="muted small">per month, for small teams</p>
+          <ul><li>Everything in Pro</li><li>Up to 5 teammates</li><li>Shared client portal</li><li>Priority support</li></ul>
+          <a class="btn btn-ghost" href="#download">Get started</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section id="download" class="wrap">
+      <p class="eyebrow">Download</p>
+      <h2>Get FlowStack on every device.</h2>
+      <p class="lead">Your work stays in sync across desktop and mobile. Pick your platform to get started.</p>
+
+      <div class="grid two" style="margin-top:1.5rem">
+        <!-- Replace each href with your app's real store listing URL once it is published -->
+        <article class="card dl">
+          <div><h3>Microsoft Store</h3><p class="muted small">For Windows 10 and later</p></div>
+          <a class="btn btn-small" href="https://apps.microsoft.com/" target="_blank" rel="noopener">Get it</a>
+        </article>
+        <article class="card dl">
+          <div><h3>Google Play</h3><p class="muted small">For Android 8 and later</p></div>
+          <a class="btn btn-small" href="https://play.google.com/store" target="_blank" rel="noopener">Get it</a>
+        </article>
+      </div>
+
+      <div class="grid two" style="margin-top:2rem">
+        <div>
+          <h3>Getting started</h3>
+          <ol class="steps muted">
+            <li>Download and install FlowStack for your device.</li>
+            <li>Create your free account, or sign in.</li>
+            <li>Add your first client and start tracking time.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Need help?</h3>
+          <p class="muted">Trouble installing or have a question? <a href="#contact">Contact us</a> and we'll help you out.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>We'd love to hear from you.</h2>
+      <p class="lead">Questions, feedback or partnership ideas? Send us a note and we'll reply within a day or two.</p>
+
+      <div class="grid two" style="margin-top:1.5rem">
+        <!-- This opens the visitor's email app. For a real form backend, use Formspree or Netlify Forms. -->
+        <form class="card" action="mailto:sirilinkmon@gmail.com" method="post" enctype="text/plain">
+          <label>Name <input type="text" name="name" required></label>
+          <label>Email <input type="email" name="email" required></label>
+          <label>Message <textarea name="message" rows="6" required></textarea></label>
+          <button class="btn" type="submit">Send message</button>
+        </form>
+        <div>
+          <h3>Other ways to reach us</h3>
+          <p class="muted">Email: <a href="mailto:sirilinkmon@gmail.com">sirilinkmon@gmail.com</a></p>
+          <p class="muted">Support hours: Mon–Fri, 10:00–18:00 IST</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="wrap" style="padding-top:1rem">
+      <div class="band">
+        <div>
+          <h2>Ready to find your flow?</h2>
+          <p class="muted">Get FlowStack on desktop and mobile in under a minute.</p>
+        </div>
+        <a class="btn" href="#download">Get the app</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <a class="logo" href="#home">Flow<span>Stack</span></a>
+        <p class="muted">The calm way to run your freelance business.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#download">Download</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="wrap copyright">© 2026 FlowStack. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
